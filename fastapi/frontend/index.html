@@ -11,6 +11,18 @@
       <h1>FastAPI Todo Starter</h1>
       <p class="subtitle">Small CRUD app for backend learners</p>
 
+      <!-- Stats -->
+      <section class="card stats-card" id="stats-section">
+        <h2>Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat"><span id="stat-total">0</span><small>Total</small></div>
+          <div class="stat"><span id="stat-completed">0</span><small>Completed</small></div>
+          <div class="stat"><span id="stat-pending">0</span><small>Pending</small></div>
+          <div class="stat stat-overdue"><span id="stat-overdue">0</span><small>Overdue</small></div>
+        </div>
+      </section>
+
+      <!-- Create Todo -->
       <section class="card">
         <h2>Create Todo</h2>
         <form id="todo-form">
@@ -22,14 +34,42 @@
             Description
             <textarea id="description" name="description" rows="3" maxlength="240"></textarea>
           </label>
+          <label>
+            Due Date
+            <input id="due_date" name="due_date" type="datetime-local" />
+          </label>
           <button type="submit">Add Todo</button>
         </form>
       </section>
 
+      <!-- Filters -->
+      <section class="card">
+        <h2>Filters</h2>
+        <div class="filters-row">
+          <label>
+            Status
+            <select id="filter-completed">
+              <option value="">All</option>
+              <option value="false">Pending</option>
+              <option value="true">Completed</option>
+            </select>
+          </label>
+          <label>
+            Search
+            <input id="filter-search" type="text" placeholder="Search by title…" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Todo List -->
       <section class="card">
         <div class="header-row">
           <h2>Todo List</h2>
-          <button id="refresh-btn" type="button">Refresh</button>
+          <div class="header-actions">
+            <button id="show-overdue-btn" type="button">Show Overdue</button>
+            <button id="delete-completed-btn" type="button" class="danger">Delete Completed</button>
+            <button id="refresh-btn" type="button">Refresh</button>
+          </div>
         </div>
         <ul id="todo-list"></ul>
       </section>
